@@ -127,7 +127,7 @@ export default async function Home({
         : searchParams.unlink === 'ok'
           ? 'Konto Google zostało odłączone.'
           : searchParams.unlink === 'blocked'
-            ? 'To jedyny sposób logowania na tym koncie — najpierw ustaw hasło.'
+            ? 'To jedyny sposób logowania na tym koncie — hasło ustawisz przez „Nie pamiętasz hasła?” na ekranie logowania.'
             : searchParams.unlink === 'error'
               ? 'Nie udało się odłączyć konta Google. Spróbuj ponownie.'
               : undefined

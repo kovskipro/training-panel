@@ -139,21 +139,8 @@ export async function GET(request: NextRequest) {
       return completeLink(supabase, origin)
     }
 
-    // Google sign-in creates an account with a single `google` identity. Ask for
-    // a password right away so every account also has an e-mail login and is
-    // never left without a way in. Supabase does not add an `email` identity for
-    // that, so the flag set by updatePassword is what tells us it already happened.
-    const {
-      data: { user: signedIn },
-    } = await supabase.auth.getUser()
-
-    const providers = (signedIn?.identities ?? []).map(identity => identity.provider)
-    const hasPassword = signedIn?.user_metadata?.password_set === true
-
-    if (signedIn && !providers.includes('email') && !hasPassword) {
-      return NextResponse.redirect(`${origin}/set-password`)
-    }
-
+    // A Google account works without a password. If its owner ever wants one,
+    // the recovery flow on /forgot-password sets it.
     return NextResponse.redirect(`${origin}${next}`)
   }
 
